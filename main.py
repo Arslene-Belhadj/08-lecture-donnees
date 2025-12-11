@@ -1,3 +1,4 @@
+"CODE FICHIER"
 #### Imports et définition des variables globales
 
 FILENAME = "listes.csv"
@@ -13,39 +14,48 @@ def read_data(filename):
     Returns:
         list: le contenu du fichier (1 list par ligne)
     """
-    l = []
-    return l
+    with open(filename, 'r', encoding='utf8') as file:
+        data = []
+        for line in file:
+            numbers = line.strip().split(';')
+            data.append([int(num) for num in numbers])
+    return data
 
 def get_list_k(data, k):
-    l = []
-    return l
+    "liste"
+    return data[k]
 
-def get_first(l):
-    return None
+def get_first(data):
+    "premier"
+    return data[0]
 
-def get_last(l):
-    return None
+def get_last(data):
+    "dernier"
+    return data[-1]
 
-def get_max(l):
-    return None
+def get_max(data):
+    "max"
+    return max(data)
 
-def get_min(l):
-    return None
+def get_min(data):
+    "min"
+    return min(data)
 
-def get_sum(l):
-    return None
+def get_sum(data):
+    "somme"
+    return sum(data)
 
 
 #### Fonction principale
 
 
 def main():
-    pass
-    # data = read_data(FILENAME)
-    # for i, l in enumerate(data):
-    #     print(i, l)
-    # k = 37
-    # print(k, get_list_k(data, 37))
+    "fonction main"
+    data = read_data(FILENAME)
+    for i, l in enumerate(data):
+        print(i, l)
+    k = 37
+    print(k, get_list_k(data, 37))
 
 
 if __name__ == "__main__":
